@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semua Proyek | Muhammad Khalif Alfarezzi</title>
+  <meta name="description" content="Arsip proyek dan studi kasus jaringan, IT support, dan web development." />
+  <meta name="theme-color" content="#1D4ED8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <!-- Pasang tema & bahasa tersimpan sebelum halaman digambar (mencegah kedipan) -->
+  <script>
+    (function () {
+      var theme, lang;
+      try {
+        theme = localStorage.getItem('portfolio_theme');
+        lang = localStorage.getItem('portfolio_lang');
+      } catch (e) {}
+      if (!theme) theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.lang = lang === 'en' ? 'en' : 'id';
+    })();
+  </script>
+
+  <!-- Font & Ikon -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Library animasi: Lenis (smooth scroll), GSAP + ScrollTrigger (judul), Motion (card) -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@12.43.0/dist/motion.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo" aria-label="Khalif Alfarezzi, beranda">
+        <span class="logo-mark">KA</span>
+        <span class="logo-name">Khalif Alfarezzi</span>
+      </a>
+
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html#tentang"><span class="l-id">Tentang</span><span class="l-en">About</span></a></li>
+          <li><a href="index.html#keahlian"><span class="l-id">Keahlian</span><span class="l-en">Skills</span></a></li>
+          <li><a href="index.html#pengalaman"><span class="l-id">Pengalaman</span><span class="l-en">Experience</span></a></li>
+          <li><a href="projects.html" class="active" aria-current="page"><span class="l-id">Proyek</span><span class="l-en">Projects</span></a></li>
+          <li><a href="index.html#sertifikasi"><span class="l-id">Sertifikasi</span><span class="l-en">Certifications</span></a></li>
+          <li><a href="index.html#kontak"><span class="l-id">Kontak</span><span class="l-en">Contact</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <div class="nav-controls">
+          <button id="theme-toggle" class="ctrl-btn" type="button" aria-label="Ganti tema"><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Dark</span></button>
+          <button id="lang-toggle" class="ctrl-btn" type="button" aria-label="Ganti bahasa"><i class="fa-solid fa-globe" aria-hidden="true"></i><span>EN</span></button>
+        </div>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html"><span class="l-id">Beranda</span><span class="l-en">Home</span></a>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          <span><span class="l-id">Proyek</span><span class="l-en">Projects</span></span>
+        </nav>
+        <h1><span class="l-id">Arsip Proyek &amp; Studi Kasus</span><span class="l-en">Projects &amp; Case Studies Archive</span></h1>
+        <p><span class="l-id">Kumpulan proyek jaringan, dukungan IT, dan pengembangan web. Gunakan filter untuk melihat kategori tertentu.</span><span class="l-en">A collection of networking, IT support, and web development projects. Use the filters to explore by category.</span></p>
+      </div>
+    </section>
+
+    <section class="archive">
+      <div class="container">
+        <!-- Tambah kategori: salin satu tombol, ganti data-filter, lalu pakai nama yang sama di data-category. -->
+        <div class="filter-bar" role="group" aria-label="Filter kategori proyek">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true"><span class="l-id">Semua</span><span class="l-en">All</span></button>
+          <button class="filter-btn" type="button" data-filter="network" aria-pressed="false">Networking</button>
+          <button class="filter-btn" type="button" data-filter="support" aria-pressed="false">IT Support</button>
+          <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web Dev</button>
+        </div>
+        <p class="filter-count" id="filterCount" aria-live="polite"></p>
+
+        <!-- ===== TEMPLATE PROYEK =====
+             Salin dari <article> sampai </article>, lalu tempel di dalam <div class="projects-grid">.
+             data-category: network, support, atau web (dipakai filter di projects.html).
+             Isi popup "Detail Proyek" ada di dalam <template>, jadi tidak perlu mengubah JavaScript.
+          <article class="project-card reveal" data-category="web">
+            <div class="project-thumb"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+            <div class="project-body">
+              <span class="project-cat"><span class="l-id">Kategori</span><span class="l-en">Category</span></span>
+              <h3><span class="l-id">Judul proyek</span><span class="l-en">Project title</span></h3>
+              <p><span class="l-id">Deskripsi singkat</span><span class="l-en">Short description</span></p>
+              <div class="tags">
+                <span class="tag">Teknologi</span>
+              </div>
+              <button class="btn btn-outline" type="button" data-detail><span class="l-id">Detail Proyek</span><span class="l-en">Project Details</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+            <template class="project-detail">
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <span class="l-id">Masalah</span><span class="l-en">Problem</span></h4>
+                <p><span class="l-id">Isi masalah</span><span class="l-en">The problem</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> <span class="l-id">Solusi</span><span class="l-en">Solution</span></h4>
+                <p><span class="l-id">Isi solusi</span><span class="l-en">The solution</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-chart-line" aria-hidden="true"></i> <span class="l-id">Hasil</span><span class="l-en">Results</span></h4>
+                <ul>
+                  <li><span class="l-id">Isi hasil</span><span class="l-en">The result</span></li>
+                </ul>
+              </div>
+            </template>
+          </article>
+        -->
+
+        <div class="projects-grid">
+          <article class="project-card reveal" data-category="network">
+            <div class="project-thumb"><i class="fa-solid fa-sitemap" aria-hidden="true"></i></div>
+            <div class="project-body">
+              <span class="project-cat"><span class="l-id">Studi Kasus Jaringan</span><span class="l-en">Network Case Study</span></span>
+              <h3><span class="l-id">Desain Topologi &amp; Subnetting Jaringan Kantor</span><span class="l-en">Office Network Topology &amp; Subnetting Design</span></h3>
+              <p><span class="l-id">Perancangan jaringan kantor multi-segmen dengan pembagian subnet yang efisien dan simulasi konektivitas.</span><span class="l-en">A multi-segment office network design with efficient subnetting and connectivity simulation.</span></p>
+              <div class="tags">
+                <span class="tag">Cisco Packet Tracer</span>
+                <span class="tag">MikroTik</span>
+                <span class="tag">Subnetting</span>
+                <span class="tag">VLSM</span>
+              </div>
+              <button class="btn btn-outline" type="button" data-detail><span class="l-id">Detail Proyek</span><span class="l-en">Project Details</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+            <template class="project-detail">
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <span class="l-id">Masalah</span><span class="l-en">Problem</span></h4>
+                <p><span class="l-id">Kantor dengan beberapa divisi membutuhkan jaringan yang terstruktur. Tanpa pembagian segmen yang jelas, alamat IP terbuang, lalu lintas data bercampur, dan pelacakan gangguan menjadi sulit.</span><span class="l-en">An office with several divisions needs a structured network. Without clear segments, IP addresses are wasted, traffic gets mixed, and faults are hard to trace.</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> <span class="l-id">Solusi</span><span class="l-en">Solution</span></h4>
+                <p><span class="l-id">Merancang topologi jaringan berlapis dan membagi blok IP ke beberapa subnet sesuai kebutuhan tiap divisi menggunakan VLSM.</span><span class="l-en">Designed a layered topology and split the IP block into subnets sized for each division using VLSM.</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-chart-line" aria-hidden="true"></i> <span class="l-id">Hasil</span><span class="l-en">Results</span></h4>
+                <ul>
+                  <li><span class="l-id">Pemakaian alamat IP lebih efisien dan siap dikembangkan.</span><span class="l-en">More efficient IP usage with room to grow.</span></li>
+                  <li><span class="l-id">Setiap divisi berada pada segmen terpisah.</span><span class="l-en">Each division sits on its own segment.</span></li>
+                  <li><span class="l-id">Dokumen topologi siap dipakai sebagai acuan perawatan.</span><span class="l-en">Topology documents ready as a maintenance reference.</span></li>
+                </ul>
+              </div>
+            </template>
+          </article>
+
+          <article class="project-card reveal" data-category="network">
+            <div class="project-thumb"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div>
+            <div class="project-body">
+              <span class="project-cat"><span class="l-id">Studi Kasus Jaringan</span><span class="l-en">Network Case Study</span></span>
+              <h3><span class="l-id">Segmentasi VLAN &amp; Routing Antar-Segmen</span><span class="l-en">VLAN Segmentation &amp; Inter-Segment Routing</span></h3>
+              <p><span class="l-id">Pemisahan jaringan pengguna, server, dan manajemen menggunakan VLAN serta routing antar-segmen.</span><span class="l-en">Separating user, server, and management networks with VLANs and inter-segment routing.</span></p>
+              <div class="tags">
+                <span class="tag">VLAN</span>
+                <span class="tag">MikroTik</span>
+                <span class="tag">Routing</span>
+                <span class="tag">VirtualBox</span>
+              </div>
+              <button class="btn btn-outline" type="button" data-detail><span class="l-id">Detail Proyek</span><span class="l-en">Project Details</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+            <template class="project-detail">
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <span class="l-id">Masalah</span><span class="l-en">Problem</span></h4>
+                <p><span class="l-id">Semua perangkat berada pada satu jaringan datar sehingga lalu lintas bercampur dan sulit dikontrol.</span><span class="l-en">All devices shared one flat network, so traffic was mixed and hard to control.</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> <span class="l-id">Solusi</span><span class="l-en">Solution</span></h4>
+                <p><span class="l-id">Memisahkan jaringan menjadi beberapa VLAN (pengguna, server, manajemen) dan mengatur routing antar-VLAN pada MikroTik.</span><span class="l-en">Split the network into VLANs (users, servers, management) and configured inter-VLAN routing on MikroTik.</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-chart-line" aria-hidden="true"></i> <span class="l-id">Hasil</span><span class="l-en">Results</span></h4>
+                <ul>
+                  <li><span class="l-id">Lalu lintas tiap segmen terpisah.</span><span class="l-en">Traffic is separated per segment.</span></li>
+                  <li><span class="l-id">Akses antarsegmen terkontrol.</span><span class="l-en">Access between segments is controlled.</span></li>
+                  <li><span class="l-id">Langkah konfigurasi terdokumentasi rapi.</span><span class="l-en">Configuration steps are neatly documented.</span></li>
+                </ul>
+              </div>
+            </template>
+          </article>
+
+          <article class="project-card reveal" data-category="support">
+            <div class="project-thumb"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></div>
+            <div class="project-body">
+              <span class="project-cat"><span class="l-id">IT Operations</span><span class="l-en">IT Operations</span></span>
+              <h3><span class="l-id">Dokumentasi &amp; Sistem Inventaris Perangkat IT</span><span class="l-en">IT Documentation &amp; Device Inventory System</span></h3>
+              <p><span class="l-id">Pencatatan terstruktur aset IT dan riwayat perbaikan agar pelacakan perangkat lebih cepat dan akurat.</span><span class="l-en">Structured records of IT assets and repair history for faster, more accurate tracking.</span></p>
+              <div class="tags">
+                <span class="tag">Manajemen Aset</span>
+                <span class="tag">Troubleshooting</span>
+                <span class="tag">Dokumentasi</span>
+              </div>
+              <button class="btn btn-outline" type="button" data-detail><span class="l-id">Detail Proyek</span><span class="l-en">Project Details</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+            <template class="project-detail">
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <span class="l-id">Masalah</span><span class="l-en">Problem</span></h4>
+                <p><span class="l-id">Data perangkat IT tersebar dan tidak seragam sehingga sulit mengetahui spesifikasi dan riwayat perbaikan.</span><span class="l-en">Device data was scattered and inconsistent, so specs and repair history were hard to find.</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> <span class="l-id">Solusi</span><span class="l-en">Solution</span></h4>
+                <p><span class="l-id">Menyusun format inventaris terstandar dan log troubleshooting untuk setiap tindakan perbaikan.</span><span class="l-en">Created a standard inventory format and a troubleshooting log for every repair.</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-chart-line" aria-hidden="true"></i> <span class="l-id">Hasil</span><span class="l-en">Results</span></h4>
+                <ul>
+                  <li><span class="l-id">Pelacakan aset lebih cepat.</span><span class="l-en">Faster asset tracking.</span></li>
+                  <li><span class="l-id">Penanganan gangguan berulang lebih efisien.</span><span class="l-en">Recurring issues are handled more efficiently.</span></li>
+                  <li><span class="l-id">Perencanaan penggantian perangkat lebih terukur.</span><span class="l-en">Better-measured replacement planning.</span></li>
+                </ul>
+              </div>
+            </template>
+          </article>
+
+          <article class="project-card reveal" data-category="support">
+            <div class="project-thumb"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div>
+            <div class="project-body">
+              <span class="project-cat"><span class="l-id">IT Support</span><span class="l-en">IT Support</span></span>
+              <h3><span class="l-id">Panduan Troubleshooting &amp; Perawatan Perangkat</span><span class="l-en">Device Troubleshooting &amp; Maintenance Guide</span></h3>
+              <p><span class="l-id">Panduan langkah penanganan gangguan umum dan jadwal perawatan berkala perangkat kerja.</span><span class="l-en">Step-by-step fixes for common issues and a periodic maintenance schedule.</span></p>
+              <div class="tags">
+                <span class="tag">Hardware</span>
+                <span class="tag">Windows</span>
+                <span class="tag">Linux</span>
+                <span class="tag">SOP</span>
+              </div>
+              <button class="btn btn-outline" type="button" data-detail><span class="l-id">Detail Proyek</span><span class="l-en">Project Details</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+            <template class="project-detail">
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <span class="l-id">Masalah</span><span class="l-en">Problem</span></h4>
+                <p><span class="l-id">Gangguan perangkat yang sama sering berulang karena langkah penanganan tidak terdokumentasi.</span><span class="l-en">The same device issues kept returning because fixes were not documented.</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> <span class="l-id">Solusi</span><span class="l-en">Solution</span></h4>
+                <p><span class="l-id">Menyusun panduan penanganan gangguan umum lengkap dengan alur langkah dan jadwal perawatan berkala.</span><span class="l-en">Wrote a guide for common issues with step flows and a maintenance schedule.</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-chart-line" aria-hidden="true"></i> <span class="l-id">Hasil</span><span class="l-en">Results</span></h4>
+                <ul>
+                  <li><span class="l-id">Waktu penanganan lebih singkat.</span><span class="l-en">Shorter handling time.</span></li>
+                  <li><span class="l-id">Penanganan lebih konsisten.</span><span class="l-en">More consistent handling.</span></li>
+                  <li><span class="l-id">Perawatan berkala mencegah gangguan.</span><span class="l-en">Regular maintenance prevents issues.</span></li>
+                </ul>
+              </div>
+            </template>
+          </article>
+
+          <article class="project-card reveal" data-category="web">
+            <div class="project-thumb"><i class="fa-solid fa-store" aria-hidden="true"></i></div>
+            <div class="project-body">
+              <span class="project-cat"><span class="l-id">Web Development</span><span class="l-en">Web Development</span></span>
+              <h3><span class="l-id">Website Profil &amp; Katalog Produk Bisnis</span><span class="l-en">Business Profile &amp; Product Catalog Website</span></h3>
+              <p><span class="l-id">Website responsif yang menampilkan profil usaha dan katalog produk, di-hosting gratis di GitHub Pages.</span><span class="l-en">A responsive site showing a business profile and product catalog, hosted free on GitHub Pages.</span></p>
+              <div class="tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">GitHub Pages</span>
+              </div>
+              <button class="btn btn-outline" type="button" data-detail><span class="l-id">Detail Proyek</span><span class="l-en">Project Details</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+            <template class="project-detail">
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <span class="l-id">Masalah</span><span class="l-en">Problem</span></h4>
+                <p><span class="l-id">Usaha kecil membutuhkan kehadiran online yang profesional dan murah, namun belum memiliki website.</span><span class="l-en">A small business needed an affordable, professional online presence but had no website.</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> <span class="l-id">Solusi</span><span class="l-en">Solution</span></h4>
+                <p><span class="l-id">Membangun website satu halaman yang responsif berisi profil usaha, katalog produk, dan tombol pemesanan cepat di GitHub Pages.</span><span class="l-en">Built a responsive one-page site with a profile, product catalog, and quick-order button on GitHub Pages.</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-chart-line" aria-hidden="true"></i> <span class="l-id">Hasil</span><span class="l-en">Results</span></h4>
+                <ul>
+                  <li><span class="l-id">Tampilan nyaman di HP maupun desktop.</span><span class="l-en">Comfortable on both phones and desktops.</span></li>
+                  <li><span class="l-id">Katalog mudah diperbarui tanpa biaya hosting.</span><span class="l-en">Easy catalog updates with no hosting fee.</span></li>
+                  <li><span class="l-id">Pelanggan dapat menghubungi penjual dengan satu klik.</span><span class="l-en">Customers can contact the seller in one click.</span></li>
+                </ul>
+              </div>
+            </template>
+          </article>
+
+          <article class="project-card reveal" data-category="web">
+            <div class="project-thumb"><i class="fa-solid fa-headset" aria-hidden="true"></i></div>
+            <div class="project-body">
+              <span class="project-cat"><span class="l-id">Web Development</span><span class="l-en">Web Development</span></span>
+              <h3><span class="l-id">Portal Permintaan Layanan IT Internal</span><span class="l-en">Internal IT Service Request Portal</span></h3>
+              <p><span class="l-id">Halaman web internal yang responsif untuk mengajukan dan merapikan permintaan bantuan IT.</span><span class="l-en">A responsive internal page for submitting and organizing IT help requests.</span></p>
+              <div class="tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Responsive</span>
+              </div>
+              <button class="btn btn-outline" type="button" data-detail><span class="l-id">Detail Proyek</span><span class="l-en">Project Details</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+            <template class="project-detail">
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <span class="l-id">Masalah</span><span class="l-en">Problem</span></h4>
+                <p><span class="l-id">Permintaan bantuan IT masuk lewat banyak jalur sehingga sulit dilacak dan diprioritaskan.</span><span class="l-en">IT requests arrived through many channels and were hard to track and prioritize.</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> <span class="l-id">Solusi</span><span class="l-en">Solution</span></h4>
+                <p><span class="l-id">Membuat halaman web internal yang responsif untuk mengajukan permintaan perbaikan dengan struktur kode terpisah.</span><span class="l-en">Built a responsive internal page for repair requests with separated code structure.</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-chart-line" aria-hidden="true"></i> <span class="l-id">Hasil</span><span class="l-en">Results</span></h4>
+                <ul>
+                  <li><span class="l-id">Permintaan terkumpul di satu pintu.</span><span class="l-en">Requests are gathered in one place.</span></li>
+                  <li><span class="l-id">Nyaman dipakai dari HP maupun komputer.</span><span class="l-en">Comfortable on phones and computers.</span></li>
+                  <li><span class="l-id">Mudah dikembangkan.</span><span class="l-en">Easy to extend.</span></li>
+                </ul>
+              </div>
+            </template>
+          </article>
+        </div>
+
+        <div class="section-cta">
+          <a href="index.html" class="btn btn-outline"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span class="l-id">Kembali ke Beranda</span><span class="l-en">Back to Home</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span data-year>2026</span> Muhammad Khalif Alfarezzi bin Fahlezi. <span class="l-id">Seluruh hak cipta dilindungi.</span><span class="l-en">All rights reserved.</span></p>
+    </div>
+  </footer>
+</body>
+</html>

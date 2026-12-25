@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Khalif Alfarezzi | IT Support &amp; Web Developer</title>
+  <meta name="description" content="Portofolio IT Support, Junior Network Enthusiast, dan Web Developer. Pengelolaan infrastruktur jaringan, troubleshooting sistem, dan pembuatan web responsif." />
+  <meta name="theme-color" content="#1D4ED8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <!-- Pasang tema & bahasa tersimpan sebelum halaman digambar (mencegah kedipan) -->
+  <script>
+    (function () {
+      var theme, lang;
+      try {
+        theme = localStorage.getItem('portfolio_theme');
+        lang = localStorage.getItem('portfolio_lang');
+      } catch (e) {}
+      if (!theme) theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.lang = lang === 'en' ? 'en' : 'id';
+    })();
+  </script>
+
+  <!-- Font & Ikon -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Library animasi: Lenis (smooth scroll), GSAP + ScrollTrigger (judul), Motion (card) -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@12.43.0/dist/motion.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo" aria-label="Khalif Alfarezzi, beranda">
+        <span class="logo-mark">KA</span>
+        <span class="logo-name">Khalif Alfarezzi</span>
+      </a>
+
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#tentang"><span class="l-id">Tentang</span><span class="l-en">About</span></a></li>
+          <li><a href="#keahlian"><span class="l-id">Keahlian</span><span class="l-en">Skills</span></a></li>
+          <li><a href="#pengalaman"><span class="l-id">Pengalaman</span><span class="l-en">Experience</span></a></li>
+          <li><a href="#proyek"><span class="l-id">Proyek</span><span class="l-en">Projects</span></a></li>
+          <li><a href="#sertifikasi"><span class="l-id">Sertifikasi</span><span class="l-en">Certifications</span></a></li>
+          <li><a href="#kontak"><span class="l-id">Kontak</span><span class="l-en">Contact</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <div class="nav-controls">
+          <button id="theme-toggle" class="ctrl-btn" type="button" aria-label="Ganti tema"><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Dark</span></button>
+          <button id="lang-toggle" class="ctrl-btn" type="button" aria-label="Ganti bahasa"><i class="fa-solid fa-globe" aria-hidden="true"></i><span>EN</span></button>
+        </div>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <div class="status-badge">
+            <span class="dot" aria-hidden="true"></span>
+            <span><span class="l-id">Tersedia untuk Peluang Kerja &amp; Proyek IT</span><span class="l-en">Available for IT Roles &amp; Projects</span></span>
+          </div>
+          <h1>IT Support &amp; Junior Network Enthusiast <span class="accent">| Web Developer</span></h1>
+          <p class="typed-line">
+            <span class="typed-prefix"><span class="l-id">Saya seorang</span><span class="l-en">My role:</span></span>
+            <span><span class="typed-text" id="typed">IT Support Specialist</span><span class="cursor" aria-hidden="true"></span></span>
+          </p>
+          <p class="sub"><span class="l-id">Berpengalaman dalam mengelola infrastruktur jaringan, memecahkan masalah sistem (troubleshooting) secara sistematis, serta membangun website menggunakan AI yang responsif, rapi, cepat, dan mudah digunakan.</span><span class="l-en">Experienced in managing network infrastructure, systematic troubleshooting, and building responsive, fast, and user-friendly websites with AI.</span></p>
+          <div class="hero-cta">
+            <a href="#proyek" class="btn btn-primary"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> <span class="l-id">Lihat Proyek</span><span class="l-en">View Projects</span></a>
+            <a href="#kontak" class="btn btn-outline"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span class="l-id">Hubungi Saya</span><span class="l-en">Contact Me</span></a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="photo-card">
+            <img src="img/foto.jpg" alt="Foto profil Muhammad Khalif Alfarezzi" width="896" height="1195" />
+            <div class="float-chip chip-1"><i class="fa-solid fa-network-wired" aria-hidden="true"></i> Networking</div>
+            <div class="float-chip chip-2"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> IT Support</div>
+            <div class="float-chip chip-3"><i class="fa-solid fa-code" aria-hidden="true"></i> Web Dev</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATISTIK SINGKAT -->
+    <section class="stats" aria-label="Sorotan keahlian">
+      <div class="container stats-grid">
+        <article class="stat-card reveal">
+          <div class="stat-icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></div>
+          <div>
+            <h3>IT Operations &amp; Support</h3>
+            <p><span class="l-id">Troubleshooting perangkat &amp; sistem harian</span><span class="l-en">Daily device &amp; system troubleshooting</span></p>
+          </div>
+        </article>
+        <article class="stat-card reveal">
+          <div class="stat-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div>
+          <div>
+            <h3>Network Infrastructure</h3>
+            <p><span class="l-id">Konfigurasi LAN/WLAN &amp; manajemen IP</span><span class="l-en">LAN/WLAN setup &amp; IP management</span></p>
+          </div>
+        </article>
+        <article class="stat-card reveal">
+          <div class="stat-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></div>
+          <div>
+            <h3>Responsive Web Dev</h3>
+            <p><span class="l-id">HTML, CSS, JavaScript &amp; GitHub Pages</span><span class="l-en">HTML, CSS, JavaScript &amp; GitHub Pages</span></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="section-alt" id="tentang">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="l-id">Tentang Saya</span><span class="l-en">About Me</span></span>
+          <h2><span class="l-id">Menjaga operasional IT tetap stabil, aman, dan efisien</span><span class="l-en">Keeping IT operations stable, secure, and efficient</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p><span class="l-id">Sekarang saya berfokus pada <strong>operasional IT perusahaan</strong>: memastikan perangkat kerja, jaringan, dan sistem berjalan lancar sehingga tim dapat bekerja tanpa hambatan teknis. Keseharian saya mencakup penanganan gangguan serta pendokumentasian setiap tindakan agar mudah dilacak dan dipelajari ulang.</span><span class="l-en">I currently focus on <strong>company IT operations</strong>: keeping devices, networks, and systems running so the team can work without technical obstacles. My daily work includes handling incidents and documenting every action so it can be traced and reviewed.</span></p>
+            <p><span class="l-id">Di sisi infrastruktur, saya terbiasa melakukan <strong>konfigurasi jaringan lokal (LAN/WLAN)</strong>, pengaturan alamat IP, hingga analisis masalah konektivitas secara runtut, mulai dari lapisan fisik sampai pengaturan perangkat jaringan.</span><span class="l-en">On the infrastructure side, I regularly handle <strong>local network configuration (LAN/WLAN)</strong>, IP addressing, and step-by-step connectivity analysis, from the physical layer up to network device settings.</span></p>
+            <p><span class="l-id">Saya juga mengembangkan <strong>website modern yang responsif</strong> dengan HTML, CSS, dan JavaScript, termasuk kebutuhan internal seperti portal layanan dan halaman informasi. Kombinasi pemahaman infrastruktur, AI, dan pengembangan web membantu saya membangun solusi yang praktis dan benar-benar dipakai pengguna.</span><span class="l-en">I also build <strong>modern responsive websites</strong> with HTML, CSS, and JavaScript, including internal needs such as service portals and information pages. Combining infrastructure, AI, and web development helps me build practical solutions people actually use.</span></p>
+          </div>
+          <aside class="focus-card reveal">
+            <h3><span class="l-id">Area Fokus</span><span class="l-en">Focus Areas</span></h3>
+            <ul>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><span class="l-id">Dukungan teknis &amp; helpdesk</span><span class="l-en">Technical support &amp; helpdesk</span></span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><span class="l-id">Pemeliharaan hardware &amp; software</span><span class="l-en">Hardware &amp; software maintenance</span></span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><span class="l-id">Konfigurasi jaringan lokal</span><span class="l-en">Local network configuration</span></span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><span class="l-id">Dokumentasi &amp; inventaris aset IT</span><span class="l-en">IT asset documentation &amp; inventory</span></span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><span class="l-id">Pengembangan web responsif</span><span class="l-en">Responsive web development</span></span></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEAHLIAN -->
+    <section id="keahlian">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="l-id">Keahlian Teknis</span><span class="l-en">Technical Skills</span></span>
+          <h2><span class="l-id">Kompetensi yang saya bawa ke dalam tim</span><span class="l-en">Competencies I bring to the team</span></h2>
+          <p><span class="l-id">Tiga area utama yang saling melengkapi: jaringan, dukungan sistem, dan pengembangan web.</span><span class="l-en">Three complementary pillars: networking, system support, and web development.</span></p>
+        </div>
+
+        <!-- Tambah keahlian: salin satu <li>. Tambah kategori: salin satu <article class="skill-card">. -->
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-icon"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></div>
+            <h3>Networking &amp; Infrastructure</h3>
+            <ul class="skill-list">
+              <li>Subnetting</li>
+              <li>IP Addressing</li>
+              <li>Konfigurasi Router/Switch</li>
+              <li>LAN/WLAN</li>
+              <li>Network Troubleshooting</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div>
+            <h3>IT Support &amp; System</h3>
+            <ul class="skill-list">
+              <li>Hardware Maintenance</li>
+              <li>Instalasi OS Windows/Linux</li>
+              <li>Manajemen Aset IT</li>
+              <li>Keamanan Sistem Dasar</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+            <h3>Web Development &amp; Tools</h3>
+            <ul class="skill-list">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>Git &amp; GitHub</li>
+              <li>Responsive Design</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENGALAMAN KERJA: menyamping, otomatis turun ke baris baru -->
+    <section class="section-alt" id="pengalaman">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="l-id">Pengalaman Kerja</span><span class="l-en">Work Experience</span></span>
+          <h2><span class="l-id">Pengalaman profesional</span><span class="l-en">Professional experience</span></h2>
+        </div>
+
+        <!-- ===== TEMPLATE PENGALAMAN =====
+             Salin dari <article> sampai </article>, lalu tempel di dalam <div class="exp-grid">.
+             Logo gelap: ganti exp-logo-light menjadi exp-logo-dark.
+          <article class="exp-card reveal">
+            <div class="exp-top">
+              <div class="exp-logo-box exp-logo-light">
+                <img src="img/NAMA-LOGO.png" alt="Logo NAMA" width="56" height="56" loading="lazy" />
+              </div>
+              <span class="exp-date"><span class="l-id">Bulan Tahun – Sekarang</span><span class="l-en">Month Year – Present</span></span>
+            </div>
+            <h3><span class="l-id">Posisi</span><span class="l-en">Position</span></h3>
+            <p class="exp-company">NAMA PERUSAHAAN</p>
+            <ul>
+              <li><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span><span class="l-id">Tugas</span><span class="l-en">Task</span></span></li>
+            </ul>
+          </article>
+        -->
+
+        <div class="exp-grid">
+          <article class="exp-card reveal">
+            <div class="exp-top">
+              <div class="exp-logo-box exp-logo-light">
+                <img src="img/logo-it-batam.webp" alt="Logo PT Teknologi Informasi Batam" width="56" height="56" loading="lazy" />
+              </div>
+              <span class="exp-date"><span class="l-id">Desember 2026 – Sekarang</span><span class="l-en">December 2026 – Present</span></span>
+            </div>
+            <h3><span class="l-id">IT Support Intern (Dukungan Teknis &amp; Jaringan)</span><span class="l-en">IT Support Intern (Technical Support &amp; Networking)</span></h3>
+            <p class="exp-company">PT Teknologi Informasi Batam</p>
+            <ul>
+              <li><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span><span class="l-id">Menangani troubleshooting hardware dan software agar perangkat kerja karyawan tetap produktif.</span><span class="l-en">Troubleshoot hardware and software to keep employee devices productive.</span></span></li>
+              <li><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span><span class="l-id">Mengonfigurasi jaringan LAN/WLAN serta mengelola pengalamatan IP untuk perangkat kantor.</span><span class="l-en">Configure LAN/WLAN and manage IP addressing for office devices.</span></span></li>
+              <li><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span><span class="l-id">Menjaga keamanan perangkat kerja melalui pembaruan sistem, pengaturan akses, dan praktik keamanan dasar.</span><span class="l-en">Keep devices secure through updates, access control, and basic security practices.</span></span></li>
+              <li><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span><span class="l-id">Melakukan pengembangan web internal untuk mendukung layanan dan operasional IT.</span><span class="l-en">Develop internal web tools supporting IT services and operations.</span></span></li>
+            </ul>
+          </article>
+
+          <article class="exp-card reveal">
+            <div class="exp-top">
+              <div class="exp-logo-box exp-logo-dark">
+                <img src="img/logo-kyzuch.jpg" alt="Logo KYZUCH" width="56" height="56" loading="lazy" />
+              </div>
+              <span class="exp-date"><span class="l-id">November 2024 – Sekarang</span><span class="l-en">November 2024 – Present</span></span>
+            </div>
+            <h3><span class="l-id">Founder</span><span class="l-en">Founder</span></h3>
+            <p class="exp-company">KYZUCH</p>
+            <ul>
+              <li><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span><span class="l-id">Mengelola konten media sosial dan strategi pemasaran digital.</span><span class="l-en">Manage social media content and digital marketing strategy.</span></span></li>
+              <li><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span><span class="l-id">Mengembangkan ide dan konsep untuk proyek-proyek baru.</span><span class="l-en">Develop ideas and concepts for new projects.</span></span></li>
+              <li><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span><span class="l-id">Mengelola operasional bisnis dan koordinasi tim.</span><span class="l-en">Run business operations and coordinate the team.</span></span></li>
+              <li><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span><span class="l-id">Membuat dan mengelola strategi bisnis.</span><span class="l-en">Create and manage business strategy.</span></span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYEK UNGGULAN -->
+    <section id="proyek">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="l-id">Proyek &amp; Studi Kasus</span><span class="l-en">Projects &amp; Case Studies</span></span>
+          <h2><span class="l-id">Pekerjaan yang menunjukkan cara saya menyelesaikan masalah</span><span class="l-en">Work that shows how I solve problems</span></h2>
+        </div>
+
+        <!-- ===== TEMPLATE PROYEK =====
+             Salin dari <article> sampai </article>, lalu tempel di dalam <div class="projects-grid">.
+             data-category: network, support, atau web (dipakai filter di projects.html).
+             Isi popup "Detail Proyek" ada di dalam <template>, jadi tidak perlu mengubah JavaScript.
+          <article class="project-card reveal" data-category="web">
+            <div class="project-thumb"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+            <div class="project-body">
+              <span class="project-cat"><span class="l-id">Kategori</span><span class="l-en">Category</span></span>
+              <h3><span class="l-id">Judul proyek</span><span class="l-en">Project title</span></h3>
+              <p><span class="l-id">Deskripsi singkat</span><span class="l-en">Short description</span></p>
+              <div class="tags">
+                <span class="tag">Teknologi</span>
+              </div>
+              <button class="btn btn-outline" type="button" data-detail><span class="l-id">Detail Proyek</span><span class="l-en">Project Details</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+            <template class="project-detail">
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <span class="l-id">Masalah</span><span class="l-en">Problem</span></h4>
+                <p><span class="l-id">Isi masalah</span><span class="l-en">The problem</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> <span class="l-id">Solusi</span><span class="l-en">Solution</span></h4>
+                <p><span class="l-id">Isi solusi</span><span class="l-en">The solution</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-chart-line" aria-hidden="true"></i> <span class="l-id">Hasil</span><span class="l-en">Results</span></h4>
+                <ul>
+                  <li><span class="l-id">Isi hasil</span><span class="l-en">The result</span></li>
+                </ul>
+              </div>
+            </template>
+          </article>
+        -->
+
+        <div class="projects-grid">
+          <article class="project-card reveal" data-category="network">
+            <div class="project-thumb"><i class="fa-solid fa-sitemap" aria-hidden="true"></i></div>
+            <div class="project-body">
+              <span class="project-cat"><span class="l-id">Studi Kasus Jaringan</span><span class="l-en">Network Case Study</span></span>
+              <h3><span class="l-id">Desain Topologi &amp; Subnetting Jaringan Kantor</span><span class="l-en">Office Network Topology &amp; Subnetting Design</span></h3>
+              <p><span class="l-id">Perancangan jaringan kantor multi-segmen dengan pembagian subnet yang efisien dan simulasi konektivitas.</span><span class="l-en">A multi-segment office network design with efficient subnetting and connectivity simulation.</span></p>
+              <div class="tags">
+                <span class="tag">Cisco Packet Tracer</span>
+                <span class="tag">MikroTik</span>
+                <span class="tag">Subnetting</span>
+                <span class="tag">VLSM</span>
+              </div>
+              <button class="btn btn-outline" type="button" data-detail><span class="l-id">Detail Proyek</span><span class="l-en">Project Details</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+            <template class="project-detail">
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <span class="l-id">Masalah</span><span class="l-en">Problem</span></h4>
+                <p><span class="l-id">Kantor dengan beberapa divisi membutuhkan jaringan yang terstruktur. Tanpa pembagian segmen yang jelas, alamat IP terbuang, lalu lintas data bercampur, dan pelacakan gangguan menjadi sulit.</span><span class="l-en">An office with several divisions needs a structured network. Without clear segments, IP addresses are wasted, traffic gets mixed, and faults are hard to trace.</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> <span class="l-id">Solusi</span><span class="l-en">Solution</span></h4>
+                <p><span class="l-id">Merancang topologi jaringan berlapis dan membagi blok IP ke beberapa subnet sesuai kebutuhan tiap divisi menggunakan VLSM.</span><span class="l-en">Designed a layered topology and split the IP block into subnets sized for each division using VLSM.</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-chart-line" aria-hidden="true"></i> <span class="l-id">Hasil</span><span class="l-en">Results</span></h4>
+                <ul>
+                  <li><span class="l-id">Pemakaian alamat IP lebih efisien dan siap dikembangkan.</span><span class="l-en">More efficient IP usage with room to grow.</span></li>
+                  <li><span class="l-id">Setiap divisi berada pada segmen terpisah.</span><span class="l-en">Each division sits on its own segment.</span></li>
+                  <li><span class="l-id">Dokumen topologi siap dipakai sebagai acuan perawatan.</span><span class="l-en">Topology documents ready as a maintenance reference.</span></li>
+                </ul>
+              </div>
+            </template>
+          </article>
+
+          <article class="project-card reveal" data-category="web">
+            <div class="project-thumb"><i class="fa-solid fa-store" aria-hidden="true"></i></div>
+            <div class="project-body">
+              <span class="project-cat"><span class="l-id">Web Development</span><span class="l-en">Web Development</span></span>
+              <h3><span class="l-id">Website Profil &amp; Katalog Produk Bisnis</span><span class="l-en">Business Profile &amp; Product Catalog Website</span></h3>
+              <p><span class="l-id">Website responsif yang menampilkan profil usaha dan katalog produk, di-hosting gratis di GitHub Pages.</span><span class="l-en">A responsive site showing a business profile and product catalog, hosted free on GitHub Pages.</span></p>
+              <div class="tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">GitHub Pages</span>
+              </div>
+              <button class="btn btn-outline" type="button" data-detail><span class="l-id">Detail Proyek</span><span class="l-en">Project Details</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+            <template class="project-detail">
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <span class="l-id">Masalah</span><span class="l-en">Problem</span></h4>
+                <p><span class="l-id">Usaha kecil membutuhkan kehadiran online yang profesional dan murah, namun belum memiliki website.</span><span class="l-en">A small business needed an affordable, professional online presence but had no website.</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> <span class="l-id">Solusi</span><span class="l-en">Solution</span></h4>
+                <p><span class="l-id">Membangun website satu halaman yang responsif berisi profil usaha, katalog produk, dan tombol pemesanan cepat di GitHub Pages.</span><span class="l-en">Built a responsive one-page site with a profile, product catalog, and quick-order button on GitHub Pages.</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-chart-line" aria-hidden="true"></i> <span class="l-id">Hasil</span><span class="l-en">Results</span></h4>
+                <ul>
+                  <li><span class="l-id">Tampilan nyaman di HP maupun desktop.</span><span class="l-en">Comfortable on both phones and desktops.</span></li>
+                  <li><span class="l-id">Katalog mudah diperbarui tanpa biaya hosting.</span><span class="l-en">Easy catalog updates with no hosting fee.</span></li>
+                  <li><span class="l-id">Pelanggan dapat menghubungi penjual dengan satu klik.</span><span class="l-en">Customers can contact the seller in one click.</span></li>
+                </ul>
+              </div>
+            </template>
+          </article>
+
+          <article class="project-card reveal" data-category="support">
+            <div class="project-thumb"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></div>
+            <div class="project-body">
+              <span class="project-cat"><span class="l-id">IT Operations</span><span class="l-en">IT Operations</span></span>
+              <h3><span class="l-id">Dokumentasi &amp; Sistem Inventaris Perangkat IT</span><span class="l-en">IT Documentation &amp; Device Inventory System</span></h3>
+              <p><span class="l-id">Pencatatan terstruktur aset IT dan riwayat perbaikan agar pelacakan perangkat lebih cepat dan akurat.</span><span class="l-en">Structured records of IT assets and repair history for faster, more accurate tracking.</span></p>
+              <div class="tags">
+                <span class="tag">Manajemen Aset</span>
+                <span class="tag">Troubleshooting</span>
+                <span class="tag">Dokumentasi</span>
+              </div>
+              <button class="btn btn-outline" type="button" data-detail><span class="l-id">Detail Proyek</span><span class="l-en">Project Details</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+            <template class="project-detail">
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <span class="l-id">Masalah</span><span class="l-en">Problem</span></h4>
+                <p><span class="l-id">Data perangkat IT tersebar dan tidak seragam sehingga sulit mengetahui spesifikasi dan riwayat perbaikan.</span><span class="l-en">Device data was scattered and inconsistent, so specs and repair history were hard to find.</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> <span class="l-id">Solusi</span><span class="l-en">Solution</span></h4>
+                <p><span class="l-id">Menyusun format inventaris terstandar dan log troubleshooting untuk setiap tindakan perbaikan.</span><span class="l-en">Created a standard inventory format and a troubleshooting log for every repair.</span></p>
+              </div>
+              <div class="modal-block">
+                <h4><i class="fa-solid fa-chart-line" aria-hidden="true"></i> <span class="l-id">Hasil</span><span class="l-en">Results</span></h4>
+                <ul>
+                  <li><span class="l-id">Pelacakan aset lebih cepat.</span><span class="l-en">Faster asset tracking.</span></li>
+                  <li><span class="l-id">Penanganan gangguan berulang lebih efisien.</span><span class="l-en">Recurring issues are handled more efficiently.</span></li>
+                  <li><span class="l-id">Perencanaan penggantian perangkat lebih terukur.</span><span class="l-en">Better-measured replacement planning.</span></li>
+                </ul>
+              </div>
+            </template>
+          </article>
+        </div>
+        <div class="section-cta reveal">
+          <a href="projects.html" class="btn btn-primary"><span class="l-id">Lihat Semua Proyek</span><span class="l-en">View All Projects</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERTIFIKASI -->
+    <section class="section-alt" id="sertifikasi">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="l-id">Sertifikasi &amp; Pelatihan</span><span class="l-en">Certifications &amp; Training</span></span>
+          <h2><span class="l-id">Pencapaian kompetensi</span><span class="l-en">Competency achievements</span></h2>
+        </div>
+
+        <!-- Tambah sertifikat: salin satu <article class="cert-card">. Ganti [-] dengan penerbit dan tahun. -->
+        <div class="cert-grid">
+          <article class="cert-card reveal">
+            <div class="cert-icon"><i class="fa-solid fa-certificate" aria-hidden="true"></i></div>
+            <div>
+              <h3><span class="l-id">Sertifikasi Kompetensi Teknik Jaringan Komputer</span><span class="l-en">Computer Network Engineering Competency Certification</span></h3>
+              <p class="cert-meta"><strong>[-]</strong> · [-]</p>
+            </div>
+          </article>
+
+          <article class="cert-card reveal">
+            <div class="cert-icon"><i class="fa-solid fa-award" aria-hidden="true"></i></div>
+            <div>
+              <h3><span class="l-id">Dasar-Dasar Administrasi Jaringan</span><span class="l-en">Network Administration Fundamentals</span></h3>
+              <p class="cert-meta"><strong>[-]</strong> · [-]</p>
+            </div>
+          </article>
+
+          <article class="cert-card reveal">
+            <div class="cert-icon"><i class="fa-solid fa-medal" aria-hidden="true"></i></div>
+            <div>
+              <h3><span class="l-id">Dasar Pemrograman Web</span><span class="l-en">Web Programming Fundamentals</span></h3>
+              <p class="cert-meta"><strong>Dicoding</strong> · 2026</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak">
+      <div class="container">
+        <div class="contact-wrap reveal">
+          <div class="contact-info">
+            <h2><span class="l-id">Mari berkolaborasi dan membangun solusi IT bersama</span><span class="l-en">Let's collaborate and build IT solutions together</span></h2>
+            <p><span class="l-id">Terbuka untuk peluang kerja, proyek jaringan, maupun pengembangan web. Kirim pesan dan saya akan membalas secepatnya.</span><span class="l-en">Open to job opportunities, networking projects, and web development. Send a message and I will reply soon.</span></p>
+            <div class="email-row">
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <span id="emailText">muhkhalifalfarezzi@gmail.com</span>
+              <button class="copy-btn" id="copyEmail" type="button"><i class="fa-regular fa-copy" aria-hidden="true"></i> <span class="l-id">Salin Email</span><span class="l-en">Copy Email</span></button>
+            </div>
+            <div class="socials">
+              <a href="https://github.com/khalifalfarezzi-dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+              <a href="https://www.linkedin.com/in/muhammad-khalif-alfarezzi-bin-fahlezi-3a9ab1428/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+            </div>
+            <p class="location-line"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Batam, Kepulauan Riau, Indonesia</p>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="field">
+              <label for="fName"><span class="l-id">Nama</span><span class="l-en">Name</span></label>
+              <input type="text" id="fName" name="name" autocomplete="name" placeholder="Nama lengkap Anda" data-ph-id="Nama lengkap Anda" data-ph-en="Your full name" required />
+            </div>
+            <div class="field">
+              <label for="fEmail">Email</label>
+              <input type="email" id="fEmail" name="email" autocomplete="email" placeholder="nama@email.com" data-ph-id="nama@email.com" data-ph-en="name@email.com" required />
+            </div>
+            <div class="field">
+              <label for="fMsg"><span class="l-id">Pesan</span><span class="l-en">Message</span></label>
+              <textarea id="fMsg" name="message" placeholder="Tulis pesan Anda di sini..." data-ph-id="Tulis pesan Anda di sini..." data-ph-en="Write your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span class="l-id">Kirim Pesan</span><span class="l-en">Send Message</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span data-year>2026</span> Muhammad Khalif Alfarezzi bin Fahlezi. <span class="l-id">Seluruh hak cipta dilindungi.</span><span class="l-en">All rights reserved.</span></p>
+    </div>
+  </footer>
+</body>
+</html>
